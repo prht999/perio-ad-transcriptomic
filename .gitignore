@@ -29,6 +29,8 @@ __pycache__/
 data_export/
 scenic_output/
 output/task*/
+*_zenodo.zip
+submission_package.zip
 # Root-level duplicate scripts (organized versions live in scripts/)
 /*.R
 /*.r
