@@ -1,0 +1,55 @@
+# Periodontitis–AD Genome Biology revision status
+
+Last updated: 2026-06-24 22:10
+
+## Completed revision tasks
+
+| Task | Description | Key output | Status |
+|------|-------------|------------|--------|
+| 1 | GitHub/repo organisation | `scripts/{preprocessing,DE,ML,MR,figures,pyscenic}` | Committed locally; **push pending** |
+| 2 | Zenodo data deposit package | `data_export/` | Ready; **DOI pending** |
+| 3 | RUVseq batch-correction sensitivity | `output/batch_correction_comparison/` | Done: PD Jaccard 0.918, AD Jaccard 0.510 |
+| 4+5 | Nested CV stability + SHAP interactions | `output/task04_task05/` | Done: AD→PD AUC 0.931±0.031; PD→AD 0.785±0.054; mean cross-arm \|interaction\| = 0.0096 |
+| 6 v2 | Sample-label permutation (correlation-preserving) | `output/task06/null_overlaps_v2.csv` | **Done**: B=1000, observed=29, null degenerate at 0, p=0.001 |
+| 7 | Methodological triangulation table | `output/task07/triangulation_table.csv` | Done |
+| 8 | 11-gene panel druggability | `output/task08/druggability_11gene_panel.csv` | Done |
+| 9 | pySCENIC TF network | `output/task09/`, `scenic_output/` | **In progress**: GRN finished (`adj.csv`); ctx running |
+| 10 | AD blood-biomarker coloc | `output/task10/` | Done: no locus overlap with MAPT/NEFL/GFAP/APP |
+| 11 | Colorblind-safe figures | `plots/supplementary_revision/` | Done (Okabe-Ito + magma) |
+| 13 | Moran's I spatial autocorrelation | `output/task13/` | Done: 5/8 samples significant for DOWN arm |
+
+## Manuscript updates
+
+- `draft/latex/submission/main.tex` updated with all revision results.
+- New supplementary figures S9–S13 added to `supplementary_figures.tex`:
+  - S9: RUVseq vs ComBat PCA
+  - S10: Nested-CV AUC stability
+  - S11: SHAP waterfall plots
+  - S12: SHAP interaction heatmap
+  - S13: Moran's I spatial autocorrelation
+- `supplementary.tex` includes manual cross-references so `S\ref{fig:batchpca}` etc. resolve in `main.pdf`.
+- `main.pdf` (29 pages) and `supplementary_figures.pdf` (13 pages) compile without undefined references.
+
+## Still requiring manual action
+
+1. **GitHub repository**
+   - Local repo: `D:/on going/project on the GO/ad-pd/pd-ad 3/`
+   - Remote currently set to: `https://github.com/prht999/perio-ad-transcriptomic`
+   - The remote repository does not exist. Create it on GitHub, then run:
+     ```bash
+     cd "D:/on going/project on the GO/ad-pd/pd-ad 3"
+     git push -u origin master
+     ```
+
+2. **Zenodo DOIs**
+   - Data deposit: replace `10.5281/zenodo.YYYYYYY` in `main.tex` Data Availability.
+   - Code deposit: replace `10.5281/zenodo.XXXXXXX` in `main.tex` Data Availability.
+
+3. **pySCENIC**
+   - `scenic_output/regulons.gmt` is being written by the ctx step.
+   - If CPU becomes unstable, the low-CPU runner is now in `scripts/pyscenic/run_pyscenic_lowcpu.sh`.
+
+## Recent commits
+
+- `fa79cfd` chore: add pySCENIC GRN/arborito + low-CPU runner scripts to scripts/pyscenic; reduce Dask workers to 2
+- `a045b08` feat: add sample-label permutation test script (B=1000, correlation-preserving null)
