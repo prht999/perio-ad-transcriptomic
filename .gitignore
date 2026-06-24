@@ -1,0 +1,27 @@
+# Large / generated data directories (archived at Zenodo)
+processed/
+output/
+data/
+plots/
+logs/
+.snakemake/
+
+# Revision / scratch folders
+result*/
+knowledge_base/
+
+# Aider / editor artifacts
+.aider*
+*.chat.history.md
+*.input.history
+.aider.tags.cache.*
+
+# OS / R artifacts
+.Rhistory
+.RData
+.Rproj.user
+__pycache__/
+*.pyc
+
+# Temporary / local notes (kept in repo only if explicitly added)
+聊天记录claude.md

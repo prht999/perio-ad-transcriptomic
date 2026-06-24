@@ -1,0 +1,28 @@
+# ==============================================================================
+# AD-PD Pipeline Configuration (REFERENCE — not loaded by Snakefile)
+# All paths are embedded directly in the Snakefile for portability.
+# ==============================================================================
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+project_dir:  "D:/on going/project on the GO/ad-pd/pd-ad 3"
+project_root: "D:/on going/project on the GO/ad-pd"
+data_dir:     "D:/on going/project on the GO/ad-pd/data"
+
+# Derived paths (computed from above)
+output_dir:    "D:/on going/project on the GO/ad-pd/pd-ad 3/output"
+processed_dir: "D:/on going/project on the GO/ad-pd/pd-ad 3/processed"
+plot_dir:      "D:/on going/project on the GO/ad-pd/pd-ad 3/plots"
+script_dir:    "D:/on going/project on the GO/ad-pd/pd-ad 3/scripts"
+log_dir:       "D:/on going/project on the GO/ad-pd/pd-ad 3/logs"
+result_dir:    "D:/on going/project on the GO/ad-pd/pd-ad 3/result 6-10"
+
+# ── Runtime ────────────────────────────────────────────────────────────────────
+rscript: "D:/R.lib/R-4.4.1/bin/Rscript.exe"
+
+# ── External Dependencies (from other projects) ───────────────────────────────
+sc_rnaseq_object: "D:/on going/project on the GO/ML重来2/1.生信部分/生信2.0/SC/SC3.1/output/step1/Step4_Annotation/checkpoint/seurat_sc_8pop_clean.rds"
+spatial_dir: "D:/on going/project on the GO/ML重来2/1.生信部分/生信2.0/空转/seurat_objects_final_ realQC+sct"
+
+# ── Optional: IEU OpenGWAS API token (for Step 9 Task 1 MR) ────────────────────
+# Set IEU_OPENGWAS_TOKEN environment variable before running if MR is needed.
+# Register at https://api.opengwas.io

@@ -1,0 +1,551 @@
+# AD-PD Cross-Disease Concordance Project Manifest
+# Generated: 2026-06-08
+# Purpose: Central index of all analysis outputs, plots, scripts, and knowledge assets
+# How to use: Load this file into context to orient Claude on project structure and key files
+
+project:
+  title: "AD-PD Cross-Disease Molecular Concordance Study"
+  subtitle: "Shared gingival-brain transcriptomic signature and locked qPCR panel"
+  working_dir: "D:/on going/project on the GO/ad-pd/pd-ad 3"
+  created: "2026-06-07"
+  updated: "2026-06-08"
+  status: "Analysis complete; Step 9 Task 1 (MR) and Task 5 (Coloc) pending GWAS data"
+  
+analysis_log: "ANALYSIS_LOG.txt"
+knowledge_base_index: "knowledge_base/index.md"
+
+# ============================================================================
+# COHORTS & DATA OVERVIEW
+# ============================================================================
+cohorts:
+  - id: GSE10334
+    disease: PD
+    tissue: Gingiva
+    role: Discovery
+    platform: GPL570
+    n_control: 64
+    n_case: 180
+  - id: GSE16134
+    disease: PD
+    tissue: Gingiva
+    role: Validation
+    platform: GPL570
+    n_control: 68
+    n_case: 236
+  - id: GSE122063
+    disease: AD
+    tissue: Brain cortex
+    role: Discovery
+    platform: GPL10558
+    n_control: 44
+    n_case: 89
+  - id: GSE132903
+    disease: AD
+    tissue: Brain MTG
+    role: Validation
+    platform: GPL10558
+    n_control: 98
+    n_case: 93
+
+data_stats:
+  shared_measurable_universe: 14886
+  pd_validated_degs: 542
+  ad_validated_degs: 753
+  shared_signature_s: 29
+  shared_up: 16
+  shared_down: 13
+  composition_robust_set: 24
+  locked_panel_size: 11
+
+# ============================================================================
+# KEY FINDINGS (for quick orientation)
+# ============================================================================
+key_findings:
+  - label: "Shared signature"
+    value: "29 genes (16 UP / 13 DOWN) from 14,886-gene universe; permutation p = 3.0e-4"
+  - label: "Cross-disease AUC (module score)"
+    value: "AD -> PD: 0.938 [0.896-0.974]; Wilcoxon p = 3.3e-28"
+  - label: "Composition robustness"
+    value: "24/29 genes survive immune adjustment; robust-set AUC = 0.942"
+  - label: "Functional theme (DOWN)"
+    value: "Novel metabolic/stromal program: lipid, sphingolipid, purine; ZERO immune terms"
+  - label: "Locked qPCR panel"
+    value: "11 genes: 5 UP immune + 5 DOWN metabolic + CD14 control; AUC 0.936 [PD val]"
+  - label: "Cell-type localization"
+    value: "DOWN arm 100% stromal-confirmed (fibroblast/endothelial/keratinocyte); UP arm leukocyte"
+  - label: "ML nested CV (cross-disease)"
+    value: "PD->AD AUC = 0.773; AD->PD AUC = 0.938 (Elastic Net best)"
+  - label: "External validation (raw, cross-platform)"
+    value: "PD disc -> AD val AUC = 0.748; AD disc -> PD val AUC = 0.913"
+  - label: "Causal mediation"
+    value: "No cell type significantly mediates delta-29 score; ADE dominant — direct association"
+
+# ============================================================================
+# DIRECTORY STRUCTURE
+# ============================================================================
+directories:
+  data: "data/"
+  processed: "processed/"
+  output: "output/"
+  plots: "plots/"
+  scripts: "scripts/"
+  causal_inference: "scripts/09_causal_inference/"
+  knowledge_base: "knowledge_base/"
+
+# ============================================================================
+# ANALYSIS STEPS AND KEY FILES
+# ============================================================================
+steps:
+  - step: "00"
+    title: "Quality Control & Covariate Report"
+    scripts:
+      - "00_step0_qc.R"
+    key_outputs:
+      - file: "output/00_QC_report.csv"
+        type: table
+        description: "Sample-level QC metrics and batch information"
+      - file: "output/00_sample_accounting.csv"
+        type: table
+        description: "Sample inclusion/exclusion tracking across cohorts"
+      - file: "output/00_gene_space.csv"
+        type: table
+        description: "Final shared-measurable gene universe (N=14,886)"
+      - file: "output/00_covariate_availability.csv"
+        type: table
+        description: "Clinical covariate availability matrix"
+    status: complete
+
+  - step: "01"
+    title: "Differential Expression & Validation"
+    scripts:
+      - "01_step1_de.R"
+    key_outputs:
+      - file: "output/01_AD_discovery_full.csv"
+        type: table
+        description: "AD discovery DEGs (brain cortex)"
+      - file: "output/01_AD_validated_degs.csv"
+        type: table
+        description: "AD validated DEGs (N=753)"
+      - file: "output/01_PD_discovery_full.csv"
+        type: table
+        description: "PD discovery DEGs (gingiva)"
+      - file: "output/01_PD_validated_degs.csv"
+        type: table
+        description: "PD validated DEGs (N=542)"
+      - file: "output/01_validation_summary.csv"
+        type: table
+        description: "Validation concordance summary"
+      - file: "plots/01_AD_volcano.pdf"
+        type: figure
+        description: "AD discovery volcano plot"
+      - file: "plots/01_PD_volcano.pdf"
+        type: figure
+        description: "PD discovery volcano plot"
+      - file: "plots/01_AD_validation_scatter.pdf"
+        type: figure
+        description: "AD validation effect-size scatter"
+      - file: "plots/01_PD_validation_scatter.pdf"
+        type: figure
+        description: "PD validation effect-size scatter"
+    status: complete
+
+  - step: "02"
+    title: "Cross-Disease Concordance & Shared Signature"
+    scripts:
+      - "02_step2_concordance.R"
+    key_outputs:
+      - file: "output/02_shared_signature.csv"
+        type: table
+        description: "Shared signature S: 29 genes with direction and effect sizes"
+      - file: "output/02_overlap_stats.txt"
+        type: text
+        description: "Hypergeometric overlap statistics"
+      - file: "output/02_permutation_result.txt"
+        type: text
+        description: "Permutation test results (B=10,000)"
+      - file: "output/02_effect_size_concordance.txt"
+        type: text
+        description: "Effect-size concordance metrics"
+      - file: "output/02_hypergeometric_result.txt"
+        type: text
+        description: "Hypergeometric enrichment results"
+      - file: "plots/02_concordance_scatter.pdf"
+        type: figure
+        description: "Cross-disease effect-size concordance scatter"
+      - file: "plots/02_permutation_null.pdf"
+        type: figure
+        description: "Permutation null distribution"
+    status: complete
+
+  - step: "03"
+    title: "PPI Network Connectivity"
+    scripts:
+      - "03_step3_ppi.R"
+    key_outputs:
+      - file: "output/03_string_edges.csv"
+        type: table
+        description: "STRING PPI edges among 29 shared genes"
+      - file: "output/03_modules.csv"
+        type: table
+        description: "PPI module assignments"
+      - file: "output/03_node_centrality.csv"
+        type: table
+        description: "Network centrality scores per gene"
+      - file: "output/03_connectivity_test.txt"
+        type: text
+        description: "Connectivity vs null model test"
+      - file: "plots/03_ppi_network.pdf"
+        type: figure
+        description: "PPI network visualization"
+      - file: "plots/03_connectivity_null.pdf"
+        type: figure
+        description: "Connectivity null distribution"
+      - file: "plots/03_lcc_null.pdf"
+        type: figure
+        description: "Largest connected component null"
+    status: complete
+
+  - step: "04"
+    title: "WGCNA Composition Control"
+    scripts:
+      - "04_step4_wgcna_composition.R"
+    key_outputs:
+      - file: "output/04_composition_adjusted_DE.csv"
+        type: table
+        description: "Composition-adjusted differential expression"
+      - file: "output/04_composition_scores.csv"
+        type: table
+        description: "Composition scores per gene"
+      - file: "output/04_composition_summary.txt"
+        type: text
+        description: "Composition control summary"
+      - file: "output/04_AD_modules.csv"
+        type: table
+        description: "AD WGCNA module assignments"
+      - file: "output/04_PD_modules.csv"
+        type: table
+        description: "PD WGCNA module assignments"
+      - file: "plots/04_AD_composition_adjusted.pdf"
+        type: figure
+        description: "AD composition-adjusted volcano"
+      - file: "plots/04_PD_composition_adjusted.pdf"
+        type: figure
+        description: "PD composition-adjusted volcano"
+      - file: "plots/04_AD_module_trait.pdf"
+        type: figure
+        description: "AD module-trait relationships"
+      - file: "plots/04_PD_module_trait.pdf"
+        type: figure
+        description: "PD module-trait relationships"
+    status: complete
+
+  - step: "05"
+    title: "Functional Enrichment (Locked Themes)"
+    scripts:
+      - "05_step5_enrichment_v2.R"
+    key_outputs:
+      - file: "output/05_enrichment_full29.csv"
+        type: table
+        description: "Full 29-gene enrichment results"
+      - file: "output/05_enrichment_robust.csv"
+        type: table
+        description: "Robust 24-gene enrichment results"
+      - file: "output/05_enrichment_up.csv"
+        type: table
+        description: "UP-arm enrichment (immune)"
+      - file: "output/05_enrichment_down.csv"
+        type: table
+        description: "DOWN-arm enrichment (metabolic/stromal)"
+      - file: "output/05_DOWN_theme_lock.txt"
+        type: text
+        description: "Locked DOWN-program narrative themes"
+      - file: "output/05_term_partition.txt"
+        type: text
+        description: "Term partitioning rationale"
+      - file: "plots/05_enrichment_dotplot.pdf"
+        type: figure
+        description: "Enrichment dotplot (all 29)"
+      - file: "plots/05_v2_enrichment_dotplot.pdf"
+        type: figure
+        description: "Enrichment dotplot v2 (locked themes)"
+      - file: "plots/05_enrichment_source_summary.pdf"
+        type: figure
+        description: "Enrichment source summary"
+    status: complete
+
+  - step: "06"
+    title: "Signature Score Validation & Dropout Robustness"
+    scripts:
+      - "06_step6_classifier.R"
+      - "06_step6_dropout_check.R"
+    key_outputs:
+      - file: "output/06_cross_disease_auroc.csv"
+        type: table
+        description: "Cross-disease AUROC summary"
+      - file: "output/06_within_disease_auroc.csv"
+        type: table
+        description: "Within-disease AUROC summary"
+      - file: "output/06_subprogram_auroc.csv"
+        type: table
+        description: "UP-only vs DOWN-only AUROC"
+      - file: "output/06_dropout_summary_disc.txt"
+        type: text
+        description: "Dropout robustness summary (discovery)"
+      - file: "output/06_dropout_summary_val.txt"
+        type: text
+        description: "Dropout robustness summary (validation)"
+      - file: "plots/06_roc_cross_disease.pdf"
+        type: figure
+        description: "Cross-disease ROC curves"
+      - file: "plots/06_dropout_combined.pdf"
+        type: figure
+        description: "Dropout combined summary"
+      - file: "plots/06_dropout_leave_one_out.pdf"
+        type: figure
+        description: "Leave-one-out robustness"
+    status: complete
+
+  - step: "07"
+    title: "Locked qPCR Panel"
+    scripts:
+      - "07_step7_panel.R"
+      - "07_lock_panel.R"
+      - "07_lock_validate.R"
+      - "07_lock_panel.py"
+    key_outputs:
+      - file: "output/07_panel_final.csv"
+        type: table
+        description: "FINAL locked 11-gene qPCR panel"
+      - file: "output/07_panel_validation.csv"
+        type: table
+        description: "Panel validation AUROC for all configurations"
+      - file: "output/07_panel_rationale.txt"
+        type: text
+        description: "Per-gene panel selection rationale"
+      - file: "output/07_candidate_scorecard.csv"
+        type: table
+        description: "All 29 genes scored across 6 evidence criteria"
+      - file: "output/07_reference_genes.csv"
+        type: table
+        description: "Reference normalization genes (RPLP0, RPL41, INTS4)"
+      - file: "output/07_reference_stability_top50.csv"
+        type: table
+        description: "Top 50 most stable reference candidates"
+      - file: "output/07_pipeline.dot"
+        type: diagram
+        description: "Pipeline diagram (Graphviz DOT)"
+      - file: "plots/07_panel_roc.pdf"
+        type: figure
+        description: "Panel ROC curves"
+      - file: "plots/07_panel_validation_bar.pdf"
+        type: figure
+        description: "Panel validation AUC bar chart"
+      - file: "plots/07_panel_heatmap.pdf"
+        type: figure
+        description: "Evidence matrix heatmap"
+    status: complete
+    locked_date: "2026-06-07"
+
+  - step: "08"
+    title: "Cell-Type & Spatial Localization (PD gingiva)"
+    scripts:
+      - "08_step8_celltype_spatial.R"
+    key_outputs:
+      - file: "output/08_celltype_spatial_report.txt"
+        type: text
+        description: "Full cell-type spatial narrative report"
+      - file: "output/08_gene_celltype_classification.csv"
+        type: table
+        description: "L/S classification per gene (leukocyte vs stromal)"
+      - file: "output/08_singlecell_expression.csv"
+        type: table
+        description: "scRNA expression by 10 cell types"
+      - file: "output/08_spatial_scores.csv"
+        type: table
+        description: "Visium spatial scores (3,020 spots)"
+      - file: "output/08_spatial_sample_summary.csv"
+        type: table
+        description: "Per-sample spatial summary"
+      - file: "plots/08_singlecell_dotplot.pdf"
+        type: figure
+        description: "Single-cell dotplot for panel genes"
+      - file: "plots/08_compartment_heatmap.pdf"
+        type: figure
+        description: "UP vs DOWN compartment heatmap"
+      - file: "plots/08_spatial_arm_boxplot.pdf"
+        type: figure
+        description: "Spatial arm score boxplots"
+    status: complete
+
+  - step: "09"
+    title: "Causal Inference Module"
+    scripts:
+      - "scripts/09_causal_inference/task1_mr.R"
+      - "scripts/09_causal_inference/task2_signature_matrix.R"
+      - "scripts/09_causal_inference/task3_deconvolution.R"
+      - "scripts/09_causal_inference/task4_mediation.R"
+      - "scripts/09_causal_inference/task5_coloc.R"
+      - "scripts/09_causal_inference/task6_integration.R"
+    key_outputs:
+      - file: "output/09_causal_inference/09_mediation_all_results.csv"
+        type: table
+        description: "All mediation test results (48 tests)"
+      - file: "output/09_causal_inference/09_mediation_significant_results.csv"
+        type: table
+        description: "FDR-significant mediation results"
+      - file: "output/09_causal_inference/09_deconvolution_fractions_GSE10334.csv"
+        type: table
+        description: "NNLS cell-type fractions for GSE10334"
+      - file: "output/09_causal_inference/09_custom_signature_gingiva.csv"
+        type: table
+        description: "Custom signature matrix (836 markers × 10 CTs)"
+      - file: "output/09_causal_inference/09_panel_genes_sct_profile.csv"
+        type: table
+        description: "Panel gene SCT expression profiles"
+      - file: "output/09_causal_inference/09_text_causal_evidence.md"
+        type: knowledge
+        description: "Narrative causal evidence summary"
+      - file: "output/09_causal_inference/09_checkpoint_master.csv"
+        type: table
+        description: "Causal inference checkpoint master"
+      - file: "plots/09_causal_inference/09_figure_causal_inference_panel.pdf"
+        type: figure
+        description: "4-panel causal inference figure"
+      - file: "plots/09_causal_inference/09_deconvolution_boxplot.pdf"
+        type: figure
+        description: "Cell-type fraction deconvolution boxplot"
+    status: "partial — Task 1 (MR) and Task 5 (Coloc) pending GWAS token/data"
+
+  - step: "11"
+    title: "ML Classifier: Nested CV + SHAP"
+    scripts:
+      - "scripts/11_step11_ml_classifier.R"
+    key_outputs:
+      - file: "output/11_cross_disease_ml_auc.csv"
+        type: table
+        description: "Nested CV cross-disease AUROC summary"
+      - file: "output/11_shap_summary_PD_to_AD.csv"
+        type: table
+        description: "SHAP values PD->AD"
+      - file: "output/11_shap_summary_AD_to_PD.csv"
+        type: table
+        description: "SHAP values AD->PD"
+      - file: "output/11_predictions_PD_to_AD.csv"
+        type: table
+        description: "Per-sample predictions PD->AD"
+      - file: "output/11_predictions_AD_to_PD.csv"
+        type: table
+        description: "Per-sample predictions AD->PD"
+      - file: "output/11_ml_classifier_report.txt"
+        type: text
+        description: "Verbatim ML classifier report"
+      - file: "plots/11_shap_beeswarm_PD_to_AD.pdf"
+        type: figure
+        description: "SHAP beeswarm PD->AD"
+      - file: "plots/11_shap_beeswarm_AD_to_PD.pdf"
+        type: figure
+        description: "SHAP beeswarm AD->PD"
+      - file: "plots/11_shap_arm_contribution_PD_to_AD.pdf"
+        type: figure
+        description: "SHAP arm contribution pie PD->AD"
+      - file: "plots/11_roc_cross_disease_nested_cv.pdf"
+        type: figure
+        description: "Nested CV ROC curves"
+    status: complete
+
+  - step: "12"
+    title: "External Validation (Raw, Cross-Platform, Cross-Tissue)"
+    scripts:
+      - "scripts/12_step12_external_validation.R"
+    key_outputs:
+      - file: "output/12_external_validation_auc.csv"
+        type: table
+        description: "External validation AUROC summary"
+      - file: "output/12_external_validation_report.txt"
+        type: text
+        description: "External validation report"
+      - file: "output/12_shap_PDdisc_to_ADval.csv"
+        type: table
+        description: "SHAP values PD disc -> AD val"
+      - file: "output/12_shap_ADdisc_to_PDval.csv"
+        type: table
+        description: "SHAP values AD disc -> PD val"
+      - file: "plots/12_roc_external_validation.pdf"
+        type: figure
+        description: "External validation ROC curves"
+      - file: "plots/12_shap_beeswarm_PDdisc_to_ADval.pdf"
+        type: figure
+        description: "SHAP beeswarm PD disc -> AD val"
+      - file: "plots/12_shap_beeswarm_ADdisc_to_PDval.pdf"
+        type: figure
+        description: "SHAP beeswarm AD disc -> PD val"
+    status: complete
+
+# ============================================================================
+# INTERMEDIATE / PROCESSED DATA FILES
+# ============================================================================
+processed_files:
+  - file: "processed/AD_combat_harmonized.rds"
+    type: rds
+    description: "AD brain cohorts after ComBat harmonization"
+  - file: "processed/AD_precombat_merged.rds"
+    type: rds
+    description: "AD brain cohorts before batch correction"
+  - file: "processed/PD_combat_harmonized.rds"
+    type: rds
+    description: "PD gingival cohorts after ComBat harmonization"
+  - file: "processed/PD_precombat_merged.rds"
+    type: rds
+    description: "PD gingival cohorts before batch correction"
+  - file: "processed/GSE10334_expr_filtered.rds"
+    type: rds
+    description: "GSE10334 expression matrix (filtered)"
+  - file: "processed/GSE122063_expr_filtered.rds"
+    type: rds
+    description: "GSE122063 expression matrix (filtered)"
+  - file: "processed/GSE132903_expr_filtered.rds"
+    type: rds
+    description: "GSE132903 expression matrix (filtered)"
+  - file: "processed/GSE16134_expr_filtered.rds"
+    type: rds
+    description: "GSE16134 expression matrix (filtered)"
+
+# ============================================================================
+# RAW INPUT DATA
+# ============================================================================
+raw_data:
+  - file: "data/string_29_edges.csv"
+    type: table
+    description: "STRING PPI edges for 29 shared genes"
+  - file: "data/string_enrichment.csv"
+    type: table
+    description: "STRING functional enrichment raw output"
+  - file: "data/string_null_edges.rds"
+    type: rds
+    description: "Null edge distribution for PPI connectivity test"
+  - file: "data/string_null_edges_50.rds"
+    type: rds
+    description: "Null edge distribution (N=50 networks)"
+
+# ============================================================================
+# KNOWLEDGE BASE ASSETS (for manuscript writing)
+# ============================================================================
+knowledge_assets:
+  - file: "knowledge_base/index.md"
+    type: index
+    description: "Knowledge base master index — START HERE"
+  - file: "knowledge_base/01_project_overview.md"
+    type: knowledge
+    description: "Project overview, cohorts, and headline numbers"
+  - file: "knowledge_base/02_key_findings.md"
+    type: knowledge
+    description: "Core findings by analysis step"
+  - file: "knowledge_base/03_figures_tables.md"
+    type: knowledge
+    description: "Manuscript-ready figure and table inventory"
+  - file: "knowledge_base/04_writing_materials.md"
+    type: knowledge
+    description: "Pre-drafted sentences and paragraph snippets for manuscript"
+  - file: "ANALYSIS_LOG.txt"
+    type: log
+    description: "Detailed analysis log with all statistical results"
