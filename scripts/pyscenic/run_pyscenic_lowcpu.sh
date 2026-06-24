@@ -1,5 +1,7 @@
 #!/bin/bash
 # Task 9 — pySCENIC on downsampled gingival scRNA-seq (low CPU)
+# This runner uses dask_multiprocessing with a single worker to stay within
+# the Windows process-spawn constraints observed on this workstation.
 set -e
 
 source /d/anaconda/etc/profile.d/conda.sh
