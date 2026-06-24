@@ -47,7 +47,7 @@ Last updated: 2026-06-24 22:10
 
 3. **pySCENIC**
    - GRN finished (`scenic_output/adj.csv`, 94K edges).
-   - The ctx step is running with `dask_multiprocessing` and a single worker to avoid the Windows process-spawn issue that killed the `custom_multiprocessing` attempt.
+   - The ctx step is running in `--mode local` (single process), which is the only mode that successfully produced regulons on this Windows workstation (`custom_multiprocessing` was killed; `dask_multiprocessing` hung at 0%).
    - Low-CPU runner: `scripts/pyscenic/run_pyscenic_lowcpu.sh`.
 
 ## Recent commits

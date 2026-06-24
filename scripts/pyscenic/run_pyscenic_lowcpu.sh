@@ -1,7 +1,8 @@
 #!/bin/bash
 # Task 9 — pySCENIC on downsampled gingival scRNA-seq (low CPU)
-# This runner uses dask_multiprocessing with a single worker to stay within
-# the Windows process-spawn constraints observed on this workstation.
+# This runner uses --mode local (single process) because custom_multiprocessing
+# was killed by the OS and dask_multiprocessing hung at 0% on this Windows
+# workstation.
 set -e
 
 source /d/anaconda/etc/profile.d/conda.sh
@@ -16,7 +17,6 @@ export OPENBLAS_NUM_THREADS=2
 export NUMBA_NUM_THREADS=2
 export VECLIB_MAXIMUM_THREADS=2
 
-N_WORKERS=1
 LOOM="scenic_output/gingival_sc_4k.loom"
 TF_LIST="scenic_output/databases/hs_hgnc_tfs.txt"
 RANKINGS="scenic_output/databases/hg38_10kb.genes_vs_motifs.rankings.feather"
@@ -27,17 +27,16 @@ mkdir -p "$OUT_DIR"
 echo "[$(date)] Starting pySCENIC GRN step..."
 pyscenic grn \
   --output scenic_output/adj.csv \
-  --num_workers "$N_WORKERS" \
+  --num_workers 1 \
   --sparse \
   "$LOOM" "$TF_LIST"
 
-echo "[$(date)] Starting pySCENIC ctx step..."
+echo "[$(date)] Starting pySCENIC ctx step (local mode)..."
 pyscenic ctx \
   scenic_output/adj.csv "$RANKINGS" \
   --annotations_fname "$MOTIFS" \
   --expression_mtx_fname "$LOOM" \
-  --mode dask_multiprocessing \
-  --num_workers "$N_WORKERS" \
+  --mode local \
   --output scenic_output/regulons.gmt \
   --gene_attribute Gene \
   --cell_id_attribute CellID \
@@ -50,7 +49,7 @@ echo "[$(date)] Starting pySCENIC AUCell step..."
 pyscenic aucell \
   "$LOOM" scenic_output/regulons.gmt \
   --output "$OUT_DIR/auc_mtx.loom" \
-  --num_workers "$N_WORKERS" \
+  --num_workers 1 \
   --gene_attribute Gene \
   --cell_id_attribute CellID
 
