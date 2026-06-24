@@ -46,8 +46,9 @@ Last updated: 2026-06-24 22:10
    - Code deposit: replace `10.5281/zenodo.XXXXXXX` in `main.tex` Data Availability.
 
 3. **pySCENIC**
-   - `scenic_output/regulons.gmt` is being written by the ctx step.
-   - If CPU becomes unstable, the low-CPU runner is now in `scripts/pyscenic/run_pyscenic_lowcpu.sh`.
+   - GRN finished (`scenic_output/adj.csv`, 94K edges).
+   - The ctx step is running with `dask_multiprocessing` and a single worker to avoid the Windows process-spawn issue that killed the `custom_multiprocessing` attempt.
+   - Low-CPU runner: `scripts/pyscenic/run_pyscenic_lowcpu.sh`.
 
 ## Recent commits
 
