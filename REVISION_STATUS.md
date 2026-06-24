@@ -13,7 +13,7 @@ Last updated: 2026-06-24 22:10
 | 6 v2 | Sample-label permutation (correlation-preserving) | `output/task06/null_overlaps_v2.csv` | **Done**: B=1000, observed=29, null degenerate at 0, p=0.001 |
 | 7 | Methodological triangulation table | `output/task07/triangulation_table.csv` | Done |
 | 8 | 11-gene panel druggability | `output/task08/druggability_11gene_panel.csv` | Done |
-| 9 | pySCENIC TF network | `output/task09/`, `scenic_output/` | **In progress**: GRN finished (`adj.csv`); ctx running |
+| 9 | pySCENIC TF network | `output/task09/`, `scenic_output/` | **Done**: `adj.csv`, `regulons.gmt`, `auc_mtx.loom` generated; analysis CSVs and TF-network paragraph in `main.tex` |
 | 10 | AD blood-biomarker coloc | `output/task10/` | Done: no locus overlap with MAPT/NEFL/GFAP/APP |
 | 11 | Colorblind-safe figures | `plots/supplementary_revision/` | Done (Okabe-Ito + magma) |
 | 13 | Moran's I spatial autocorrelation | `output/task13/` | Done: 5/8 samples significant for DOWN arm |
@@ -46,9 +46,9 @@ Last updated: 2026-06-24 22:10
    - Code deposit: replace `10.5281/zenodo.XXXXXXX` in `main.tex` Data Availability.
 
 3. **pySCENIC**
-   - GRN finished (`scenic_output/adj.csv`, 94K edges).
-   - The ctx step is running in `--mode local` (single process), which is the only mode that successfully produced regulons on this Windows workstation (`custom_multiprocessing` was killed; `dask_multiprocessing` hung at 0%).
-   - Low-CPU runner: `scripts/pyscenic/run_pyscenic_lowcpu.sh`.
+   - GRN, ctx, and AUCell all finished; outputs are `scenic_output/adj.csv`, `scenic_output/regulons.gmt`, and `output/task09/auc_mtx.loom`.
+   - The reproducible runner in `scripts/pyscenic/run_pyscenic_lowcpu.sh` uses `dask_multiprocessing` with 4 workers (single-worker dask hung and `custom_multiprocessing` was killed on Windows).
+   - TF-network results were added to `main.tex` (immune-UP vs metabolic-DOWN arm regulators).
 
 ## Recent commits
 
