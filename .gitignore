@@ -25,3 +25,13 @@ __pycache__/
 
 # Temporary / local notes (kept in repo only if explicitly added)
 聊天记录claude.md
+# Revision outputs (large or Zenodo-archived)
+data_export/
+scenic_output/
+output/task*/
+# Root-level duplicate scripts (organized versions live in scripts/)
+/*.R
+/*.r
+/*.py
+/main.tex
+/refs.bib
