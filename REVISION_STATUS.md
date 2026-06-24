@@ -1,6 +1,6 @@
 # Periodontitis–AD Genome Biology revision status
 
-Last updated: 2026-06-24 22:10
+Last updated: 2026-06-25 02:50
 
 ## Completed revision tasks
 
@@ -30,6 +30,12 @@ Last updated: 2026-06-24 22:10
 - `supplementary.tex` includes manual cross-references so `S\ref{fig:batchpca}` etc. resolve in `main.pdf`.
 - `main.pdf` (29 pages) and `supplementary_figures.pdf` (13 pages) compile without undefined references.
 
+## Ready-to-upload artifacts
+
+- **LaTeX submission package**: `draft/latex/submission/submission_package.zip` (8.1 MB) — contains `main.tex/pdf`, `supplementary.tex`, `supplementary_figures.tex/pdf`, all figures, cover letter, and supplementary tables.
+- **Zenodo code archive**: `pd-ad 3/code_zenodo.zip` (313 KB) — tracked scripts from the local git repo.
+- **Zenodo data archive**: `pd-ad 3/data_export_zenodo.zip` (91 KB) — processed data objects, DEG tables, signatures, panel, and deconvolution fractions.
+
 ## Still requiring manual action
 
 1. **GitHub repository**
@@ -40,15 +46,12 @@ Last updated: 2026-06-24 22:10
      cd "D:/on going/project on the GO/ad-pd/pd-ad 3"
      git push -u origin master
      ```
+   - Alternative: provide a GitHub personal access token with `repo` scope and I can create the repository and push for you.
 
 2. **Zenodo DOIs**
-   - Data deposit: replace `10.5281/zenodo.YYYYYYY` in `main.tex` Data Availability.
-   - Code deposit: replace `10.5281/zenodo.XXXXXXX` in `main.tex` Data Availability.
-
-3. **pySCENIC**
-   - GRN, ctx, and AUCell all finished; outputs are `scenic_output/adj.csv`, `scenic_output/regulons.gmt`, and `output/task09/auc_mtx.loom`.
-   - The reproducible runner in `scripts/pyscenic/run_pyscenic_lowcpu.sh` uses `dask_multiprocessing` with 4 workers (single-worker dask hung and `custom_multiprocessing` was killed on Windows).
-   - TF-network results were added to `main.tex` (immune-UP vs metabolic-DOWN arm regulators).
+   - Upload `data_export_zenodo.zip` and `code_zenodo.zip` to Zenodo, or provide a Zenodo API token and I can create the deposits.
+   - Replace `10.5281/zenodo.YYYYYYY` (data) and `10.5281/zenodo.XXXXXXX` (code) in `draft/latex/submission/main.tex` Data Availability.
+   - The same placeholders appear in `pd-ad 3/README.md` and `draft/latex/submission/cover_letter.md`.
 
 ## Recent commits
 
