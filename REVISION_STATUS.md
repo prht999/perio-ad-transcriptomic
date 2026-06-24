@@ -1,12 +1,12 @@
 # Periodontitis–AD Genome Biology revision status
 
-Last updated: 2026-06-25 02:50
+Last updated: 2026-06-25 04:12
 
 ## Completed revision tasks
 
 | Task | Description | Key output | Status |
 |------|-------------|------------|--------|
-| 1 | GitHub/repo organisation | `scripts/{preprocessing,DE,ML,MR,figures,pyscenic}` | Committed locally; **push pending** |
+| 1 | GitHub/repo organisation | `scripts/{preprocessing,DE,ML,MR,figures,pyscenic}` | **Done**: https://github.com/prht999/perio-ad-transcriptomic |
 | 2 | Zenodo data deposit package | `data_export/` | Ready; **DOI pending** |
 | 3 | RUVseq batch-correction sensitivity | `output/batch_correction_comparison/` | Done: PD Jaccard 0.918, AD Jaccard 0.510 |
 | 4+5 | Nested CV stability + SHAP interactions | `output/task04_task05/` | Done: AD→PD AUC 0.931±0.031; PD→AD 0.785±0.054; mean cross-arm \|interaction\| = 0.0096 |
@@ -38,15 +38,9 @@ Last updated: 2026-06-25 02:50
 
 ## Still requiring manual action
 
-1. **GitHub repository**
-   - Local repo: `D:/on going/project on the GO/ad-pd/pd-ad 3/`
-   - Remote currently set to: `https://github.com/prht999/perio-ad-transcriptomic`
-   - The remote repository does not exist. Create it on GitHub, then run:
-     ```bash
-     cd "D:/on going/project on the GO/ad-pd/pd-ad 3"
-     git push -u origin master
-     ```
-   - Alternative: provide a GitHub personal access token with `repo` scope and I can create the repository and push for you.
+1. **GitHub repository** ✅ DONE
+   - Repository: https://github.com/prht999/perio-ad-transcriptomic
+   - Local branch `master` now tracks `origin/master`.
 
 2. **Zenodo DOIs**
    - Upload `data_export_zenodo.zip` and `code_zenodo.zip` to Zenodo, or provide a Zenodo API token and I can create the deposits.

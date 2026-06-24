@@ -59,7 +59,7 @@ All stochastic analysis steps use fixed seeds:
 
 ## Data availability
 
-- **Analysis code**: https://github.com/prht999/perio-ad-transcriptomic (create the remote repository, then push from this directory; see `REVISION_STATUS.md`).
+- **Analysis code**: https://github.com/prht999/perio-ad-transcriptomic (repository created and pushed).
 - **Processed data and supplementary tables**: Zenodo deposit (DOI to be inserted after deposition; placeholder in `draft/latex/submission/main.tex`).
 - Raw GEO data: GSE10334, GSE16134, GSE122063, GSE132903.
 
